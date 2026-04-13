@@ -1,5 +1,7 @@
 # 🎮 Interactive Portfolio Game
 
+Live site: https://aidantanteh.github.io/Game-Portfolio/
+
 An interactive 2D side-scrolling personal portfolio built entirely with **HTML, CSS, and Vanilla JavaScript**.
 
 Instead of a traditional website, I thought of creting a run-and-gun style shooter game to present my information. I was learning about simple 2D game design and creation through Youtube videos (links below) so I thought I would put it to practice by trying a hand at incorporating it into a personal portfolio.
