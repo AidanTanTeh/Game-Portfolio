@@ -4,13 +4,18 @@ export const UP = "UP"
 export const DOWN = "DOWN"
 
 export class Input {
-    constructor () {
+    // isActive: returns true while the game is being played. Keys are ignored
+    // otherwise so the portfolio page scrolls normally with Space / arrows.
+    constructor ({ isActive = () => true } = {}) {
+        this.isActive = isActive;
 
         this.heldDirections = [];
         this.jumpPressed = false;
         this.jumpHeld = false;
 
         document.addEventListener("keydown", (e) => {
+            if (!this.isActive()) return;
+
             // Check for dedicated direction list
             if (e.code === "ArrowLeft" || e.code === "KeyA") {
                 this.onArrowPressed(LEFT);
@@ -66,6 +71,12 @@ export class Input {
 
         // Remove this key from the list
         this.heldDirections.splice(index, 1);
+    }
+
+    reset() {
+        this.heldDirections = [];
+        this.jumpPressed = false;
+        this.jumpHeld = false;
     }
 
     clearFrameInputs() {

@@ -3,238 +3,202 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Run & Gun Portfolio</title>
-        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+        <title>Aidan Tan Teh | Software Developer Portfolio</title>
+        <meta name="description" content="Aidan Tan Teh, Computer Science student at UNSW. Projects, background and contact details, plus a playable pixel-art version of the portfolio." />
+        <meta property="og:title" content="Aidan Tan Teh | Software Developer Portfolio" />
+        <meta property="og:description" content="Computer Science student at UNSW building web and mobile apps. This portfolio is also a game you can play." />
+        <meta property="og:type" content="website" />
+        <link rel="icon" type="image/png" href="sprites/avatar-icon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css" />
     </head>
-    <body>
-        <!-- Start screen-->
-        <div id="start-screen" class="start-screen">
-            <div class="cloud-layer" id="cloud-layer"></div>
+    <body class="mode-site">
+        <a class="skip-link" href="#about">Skip to content</a>
 
-            <div class="scanlines" aria-hidden="true"></div>
+        <!-- Site navigation -->
+        <nav class="site-nav" aria-label="Main">
+            <a class="brand" href="#top"><img class="brand-avatar" src="sprites/avatar-icon.png" alt="" width="36" height="36" />Aidan Tan Teh</a>
 
-            <div class="start-ui">
-                <!--Title board-->
-                <div class="title-wrap bobbing">
-                    <div class="wood-panel wood-panel--title">
-                        <h1 class="title">PORTFOLIO RUN</h1>
-                        <div class="subtitle-row">
-                            <span class="dot">●</span>
-                            <span class="subtitle">Day to Night</span>
-                            <span class="dot">●</span>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+                <span class="found-counter" title="Sections found in the game">
+                    <span aria-hidden="true">★</span> <span data-found-count>0</span>/<span data-found-total>5</span>
+                    <span class="visually-hidden">sections found in the game</span>
+                </span>
+                <button class="px-btn px-btn--gold px-btn--small" data-play type="button">▶ Play</button>
+            </div>
+        </nav>
+
+        <!-- Hero: the live game world runs behind the intro -->
+        <header id="top" class="hero">
+            <div class="hero-stage">
+                <canvas id="game-canvas" width="320" height="180" aria-label="Pixel-art game world, a street with the UNSW building in the background"></canvas>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-text" data-found-id="intro">
+                    <p class="hero-hello">Hi, I'm</p>
+                    <h1 class="hero-name">Aidan Tan Teh</h1>
+                    <p class="hero-lede">
+                        Computer Science student at UNSW. I build full-stack web and mobile apps,
+                        and sometimes games: the street behind this text is one of them.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="px-btn px-btn--gold" href="#projects">See my projects</a>
+                        <button class="px-btn" data-play type="button">▶ Play the game version</button>
+                        <p class="desktop-note">The game version needs a keyboard and mouse. Try it on a desktop.</p>
+                    </div>
+
+                    <ul class="hero-links" aria-label="Elsewhere">
+                        <li><a data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-link="email">Email</a></li>
+                    </ul>
+
+                    <span class="found-badge" hidden>★ Found in game</span>
+                </div>
+            </div>
+
+            <a class="scroll-cue" href="#about">
+                <span>Scroll</span>
+                <span class="scroll-cue-arrow" aria-hidden="true"></span>
+            </a>
+        </header>
+
+        <main class="site-main">
+            <!-- About -->
+            <section id="about" class="band band--about" aria-labelledby="about-title">
+                <div class="container about-grid">
+                    <div class="about-photo">
+                        <img src="sprites/me.png" alt="Photo of Aidan" />
+                    </div>
+
+                    <div>
+                        <h2 id="about-title" class="section-title">About me</h2>
+
+                        <div class="about-block" data-found-id="about">
+                            <p id="p-about-text"></p>
+                            <span class="found-badge" hidden>★ Found in game</span>
+                        </div>
+
+                        <div class="about-pair">
+                            <div class="about-block" data-found-id="hobbies">
+                                <h3>Outside of code</h3>
+                                <p id="p-hobbies-text"></p>
+                                <span class="found-badge" hidden>★ Found in game</span>
+                            </div>
+                            <div class="about-block" data-found-id="games">
+                                <h3>Why a game?</h3>
+                                <p id="p-games-text"></p>
+                                <span class="found-badge" hidden>★ Found in game</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!--Buttons-->
-                <div class="menu">
-                    <button id="btn-start" class="pixel-btn pixel-btn--green">GAME START</button>
-                    
-                    <div class="menu-row">
-                        <button id="btn-skip" class="pixel-btn">SKIP GAME</button>
-                        <button id="btn-secret" class="pixel-btn">SUPER SECRET BUTTON</button>
+            <!-- Projects -->
+            <section id="projects" class="band band--projects" aria-labelledby="projects-title">
+                <div class="container" data-found-id="projects">
+                    <h2 id="projects-title" class="section-title">Projects</h2>
+                    <span class="found-badge" hidden>★ Found in game</span>
+                    <div class="projects-grid" id="projects-grid"></div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="band band--experience" aria-labelledby="experience-title">
+                <div class="container">
+                    <h2 id="experience-title" class="section-title">Experience</h2>
+                    <div class="experience-list" id="experience-list"></div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="band band--contact" aria-labelledby="contact-title">
+                <div class="container contact">
+                    <h2 id="contact-title" class="section-title">Get in touch</h2>
+                    <p class="contact-lede">
+                        Have a role, a project or a question? Email is the quickest way to reach me.
+                    </p>
+                    <p class="contact-email"><a data-link="email" data-link-text="email"></a></p>
+                    <div class="contact-actions">
+                        <a class="px-btn px-btn--gold" data-link="email">Email me</a>
+                        <a class="px-btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="px-btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
                     </div>
                 </div>
+            </section>
+        </main>
 
-                <!--Controls panel-->
-                <div class="controls-panel">
-                    <div class="wood-panel wood-panel--controls">
-                        <h2 class="panel-title">CONTROLS</h2>
+        <div class="night-skyline" id="night-skyline" aria-hidden="true"></div>
 
-                        <div class="controls-grid">
-                            <div class="controls-col">
-                                <div class="label">MOVEMENT</div>
+        <footer class="site-footer">
+            <p>Built from scratch with JavaScript and the Canvas API. © 2026 Aidan Tan Teh</p>
+            <button id="btn-secret" class="secret-btn" type="button" aria-label="Secret">???</button>
+        </footer>
 
-                                <div class="keys-row">
-                                    <div class="key">W</div>
-                                    <div class="key">A</div>
-                                    <div class="key">D</div>
-                                </div>
-
-                                <div class="keys-row">
-                                    <div class="key">↑</div>
-                                    <div class="key">←</div>
-                                    <div class="key">→</div>
-                                </div>
-                            </div>
-
-                            <div class="divider"></div>
-
-                            <div class="controls-col">
-                                <div class="label">ACTIONS</div>
-
-                                <div class="keys-row keys-row--actions">
-                                    <div class="key key--wide">SPACE</div>
-                                    <div class="key">CLICK</div>
-                                </div>
-
-                                <div class="actions-sub">
-                                    <span>JUMP</span>
-                                    <span>SHOOT</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--Tip-->
-                <div class="tip-wrap">
-                    <div class="tip-panel">
-                        <p id="daily-tip">Aidan's Tip: Use desktop to play interactive browser portfolio game, so cool! Wow!</p>
-                    </div>
-                </div>
-
-                <!--Version text-->
-                <div class="version">v 1.4.5</div>
+        <!-- In-game HUD (only visible while playing) -->
+        <div class="game-hud" aria-hidden="true">
+            <button class="px-btn px-btn--small" id="btn-exit-game" type="button">✕ Back to portfolio (Q)</button>
+            <span class="found-counter found-counter--hud">
+                ★ <span data-found-count>0</span>/<span data-found-total>5</span> sections found
+            </span>
+            <div class="controls-hint" id="controls-hint">
+                <span><kbd>A</kbd><kbd>D</kbd> move</span>
+                <span><kbd>W</kbd> / <kbd>Space</kbd> jump</span>
+                <span><kbd>Click</kbd> shoot (once you have the gun)</span>
+                <span><kbd>Q</kbd> back to portfolio</span>
             </div>
         </div>
 
-        <!--Secret screen-->
-        <div id="secret-screen" class="secret-screen hidden" aria-hidden="true">
-            <img
-                class="secret-bg"
-                src="sprites/cuteSeal.png"
-                alt="Cute seal attack background"
-            />
-
-            <div class="secret-text">
-                CUTE SEAL ATTACK!
-            </div>
-
-            <button id="secret-back" class="secret-back" aria-label="Back">
-                BACK
-            </button>
-        </div>
-
-        <!--Canvas-->
-        <canvas id="game-canvas" width="320" height="180"></canvas>
-        
-        <!--Sign popup-->
+        <!-- Sign popup -->
         <div id="tutorial-modal" class="modal hidden" aria-hidden="true">
-            <div class="modal-panel" role="dialog" aria-modal="true">
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
                 <button id="tutorial-close" class="modal-close" aria-label="Close">X</button>
 
-                <h2 class="modal-title">WELCOME TO MY PORTFOLIO GAME!</h2>
+                <h2 class="modal-title" id="tutorial-title">Welcome to the game version!</h2>
 
                 <div class="modal-body">
-                    <p class ="section-heading"><b>Objective</b></p>
-                    <p>Find the mario pipe at the end of the road. Pick up the gun and shoot the npm packages to install more info about me. Enjoy the scenery!</p>
+                    <p class="section-heading">Goal</p>
+                    <p>Walk right, grab the gun, and shoot the boxes to unlock each part of my portfolio. Jump into the pipe at the end of the road to finish.</p>
 
-                    <p class ="section-heading"><b>Controls</b></p>
-                    <p>Move: A / D (or Arrow Keys)</p>
+                    <p class="section-heading">Controls</p>
+                    <p>Move: A / D (or arrow keys)</p>
                     <p>Jump: W or Space</p>
-                    <p>Aim: Mouse</p>
-                    <p>Shoot: Left Click (after picking up gun)</p>
+                    <p>Aim: mouse</p>
+                    <p>Shoot: left click (after picking up the gun)</p>
+                    <p>Back to the portfolio: Q</p>
                 </div>
             </div>
         </div>
 
-        <!--Pipe popup-->
+        <!-- Pipe popup -->
         <div id="pipe-modal" class="modal hidden" aria-hidden="true">
-            <div class="modal-panel" role="dialog" aria-modal="true">
-                <h2 class="modal-title">You found the pipe, YAY!</h2>
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pipe-title">
+                <h2 class="modal-title" id="pipe-title">You made it to the end!</h2>
                 <div class="modal-body">
-                    <p>Go underground and checkout my Portfolio Summary!</p>
-                    <button id="pipe-skip" class="pixel-btn pixel-btn--green" style="margin-top:14px;">
-                        PORTFOLIO SUMMARY
-                    </button>
+                    <p>Thanks for playing. Where to next?</p>
+                    <div class="modal-actions">
+                        <button id="pipe-about" class="px-btn px-btn--gold" type="button">Read about me</button>
+                        <button id="pipe-restart" class="px-btn" type="button">↺ Play again from the start</button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!--Portfolio summary page-->
-        <section id="portfolio-page" class="portfolio-page hidden">
-            <nav class="portfolio-nav">
-                <!--Hud left side-->
-                <div class="hud-left">
-                    <div class="avatar-box">
-                        <img src="sprites/profPic.png" alt="Avatar"/>
-                    </div>
-
-                    <div class="hud-meta">
-                        <div class="hud-title">LVL 1 DOOMSCROLLER</div>
-                        <div class="xp-bar"><div class="xp-fill"></div></div>
-                    </div>
-                </div>
-
-                <!--Hud links-->
-                <div class="hud-links">
-                    <button class="hud-btn" data-jump="#p-hero">INTRO</button>
-                    <button class="hud-btn" data-jump="#p-lore">ABOUT ME</button>
-                    <button class="hud-btn" data-jump="#p-projects">PROJECTS</button>
-                    <button class="hud-btn" data-jump="#p-contact">CONTACT</button>
-                </div>
-            </nav>
-
-            <!--Main box-->
-            <main class="portfolio-main">
-                <section id="p-hero" class="room room-hero">
-                    <div class="pixel-box gold hero-panel">
-                        <div class="hero-avatar">
-                            <img src="sprites/me.png" alt="Avatar" />
-                        </div>
-
-                        <div>
-                            <h2 class="pixel-h2" style="color:#ffd34a;">INTRODUCTION</h2>
-
-                            <div>
-                                <span class="pixel-text" id="p-intro-text"></span><span class="type-cursor"></span>
-                            </div>
-
-                            <div class="hero-actions">
-                                <button class="pixel-button gold" data-jump="#p-projects">VIEW PROJECTS</button>
-                                <button class="pixel-button" data-jump="#p-lore">ABOUT ME</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!--Journal-->
-                <section id="p-lore" class="room">
-                    <h2 class="pixel-h2">ADVENTURER'S JOURNAL</h2>
-                    <div class="grid-3">
-
-                        <div class="pixel-box card-blue">
-                            <h3 class="pixel-h3">About Me</h3>
-                            <p class="pixel-text italic" id="p-about-text"></p>
-                        </div>
-
-                        <div class="pixel-box card-purple">
-                            <h3 class="pixel-h3">Hobbies</h3>
-                            <p class="pixel-text" id="p-hobbies-text"></p>
-                        </div>
-
-                        <div class="pixel-box card-green">
-                            <h3 class="pixel-h3">Games</h3>
-                            <p class="pixel-text" id="p-games-text"></p>
-                        </div>
-                    </div>
-                </section>
-
-                <!--Recent projects-->
-                <section id="p-projects" class="room">
-                    <h2 class="pixel-h2">RECENT PROJECTS</h2>
-                    <div class="grid-2" id="projects-grid"></div>
-                </section>
-
-                <!--Contact-->
-                <section id="p-contact" class="room">
-                    <h2 class="pixel-h2">CONTACT ME</h2>
-                    <form class="pixel-form" id="contact-form">
-                        <input class="pixel-input" placeholder="Name"/>
-                        <input class="pixel-input" placeholder="Email"/>
-                        <textarea class="pixel-input" rows="4" placeholder="Message"></textarea>
-                        <button class="pixel-button gold" type="submit">SLIDE INTO MY DMS</button>
-                    </form>
-                </section>
-            </main>
-
-            <!--Footer-->
-            <footer class="portfolio-footer">
-                <span>Aidan's Portfolio Summary</span>
-            </footer>
-        </section>
+        <!-- Secret screen -->
+        <div id="secret-screen" class="secret-screen hidden" aria-hidden="true">
+            <img class="secret-bg" src="sprites/cuteSeal.png" alt="A cute seal" />
+            <div class="secret-text">CUTE SEAL ATTACK!</div>
+            <button id="secret-back" class="secret-back" type="button">BACK</button>
+        </div>
 
         <script type="module" src="./main.js"></script>
     </body>

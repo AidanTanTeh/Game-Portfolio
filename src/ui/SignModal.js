@@ -5,18 +5,12 @@ export class SignModal {
         this.modal = document.getElementById("tutorial-modal");
         this.closeBtn = document.getElementById("tutorial-close");
 
-        this.wireEvents();
+        // Esc is handled centrally in main.js
+        this.closeBtn?.addEventListener("click", () => this.hide());
     }
 
-    wireEvents() {
-        if (this.closeBtn) {
-            this.closeBtn.addEventListener("click", () => this.hide());
-        }
-
-        window.addEventListener("keydown", (e) => {
-            if (!this.pauseManager.isPaused) return;
-            if (e.code === "Escape") this.hide();
-        });
+    get isOpen() {
+        return !!this.modal && !this.modal.classList.contains("hidden");
     }
 
     show() {
@@ -26,14 +20,16 @@ export class SignModal {
         this.modal.setAttribute("aria-hidden", "false");
 
         this.pauseManager.setPaused(true);
+        this.closeBtn?.focus();
     }
 
-    hide() {
-        if (!this.modal) return;
+    // resume: unpause the game when closed (false when leaving the game)
+    hide({ resume = true } = {}) {
+        if (!this.isOpen) return;
 
         this.modal.classList.add("hidden");
         this.modal.setAttribute("aria-hidden", "true");
 
-        this.pauseManager.setPaused(false);
+        if (resume) this.pauseManager.setPaused(false);
     }
 }

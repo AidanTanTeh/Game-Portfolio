@@ -6,8 +6,8 @@ export class Camera extends GameObject {
     constructor() {
         super({});
 
-        events.on("HERO_POSITION", this, heroPosition => {
-            
+        const follow = heroPosition => {
+
             // Create a new position based on the hero's position
             const personHalf = 0;
             const canvasWidth = 320;
@@ -20,6 +20,10 @@ export class Camera extends GameObject {
                 0 // y set to zero to prevent camera moving when hero jumps
                 // -heroPosition.y + halfHeight,
             );
-        })
+        };
+
+        events.on("HERO_POSITION", this, follow);
+        // Idle "tour" camera used behind the portfolio hero (no gameplay triggers)
+        events.on("TOUR_POSITION", this, follow);
     }
 }

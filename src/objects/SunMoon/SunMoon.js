@@ -12,9 +12,11 @@ export class SunMoon {
         this.progressSmooth = 0;
 
         this.heroX = 0;
-        events.on("HERO_POSITION", this, (pos) => {
+        const track = (pos) => {
             this.heroX = pos.x;
-        });
+        };
+        events.on("HERO_POSITION", this, track);
+        events.on("TOUR_POSITION", this, track);
     }
 
     step(delta) {
