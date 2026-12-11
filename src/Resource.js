@@ -13,7 +13,7 @@ class Resources {
 
             bbIntro: `${BASE}sprites/me.png`,
             bbAbout: `${BASE}sprites/mSign.png`,
-            bbProjects: `${BASE}sprites/snapfit.png`,
+            bbProjects: `${BASE}sprites/redline.png`,
             bbHobbies: `${BASE}sprites/climbing.png`,
             bbGames: `${BASE}sprites/gamerSeal.png`,
         };

@@ -192,6 +192,21 @@ export class Hero extends GameObject {
         this.tryEmitPosition() 
     }
 
+    // Back to the start of the level (keeps the gun)
+    respawn(x, y) {
+        this.inPipe = false;
+        this.pipeTime = 0;
+        this.pipeSnapTime = 0;
+        this.drawLayer = this.normalDrawLayer;
+        this.velocityY = 0;
+        this.isGrounded = false;
+        this.wasGrounded = false;
+        this.justLanded = false;
+        this.position.x = x;
+        this.position.y = y;
+        this.tryEmitPosition();
+    }
+
     tryEmitPosition() {
         if (this.lastX === this.position.x && this.lastY === this.position.y) {
             return;
