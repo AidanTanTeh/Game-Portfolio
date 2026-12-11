@@ -1,4 +1,5 @@
 import './style.css'
+import { inject } from '@vercel/analytics';
 import { Vector2 } from './src/Vector2';
 import { GameLoop } from "./src/GameLoop";
 import { Input } from './src/Input';
@@ -30,6 +31,9 @@ import { PortfolioSummary } from './src/ui/PortfolioSummary';
 import { PipeModal } from './src/ui/PipeModal';
 import { Pipe } from './src/objects/Pipe/Pipe';
 import { mountDuskBackdrop } from './src/ui/duskBackdrop';
+
+// Vercel Web Analytics: page views (no-op in dev; only reports on Vercel deployments)
+inject();
 
 // Grabbing the canvas to draw to
 const canvas = document.querySelector("#game-canvas");
