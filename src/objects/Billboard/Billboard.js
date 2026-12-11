@@ -40,16 +40,16 @@ export class Billboard extends GameObject {
         ctx.fillStyle = "rgba(0,0,0,0.28)";
         ctx.fillRect(x + 6, y + 6, w - 2, h - 2);
 
-        // Outer yellow frame
-        ctx.fillStyle = "#f1b51c";
+        // Outer neon frame
+        ctx.fillStyle = "#f5d33a";
         ctx.fillRect(x, y, w, h);
 
         // Inner black border
-        ctx.fillStyle = "#2b1b14";
+        ctx.fillStyle = "#1e1622";
         ctx.fillRect(x + frame, y + frame, w - frame * 2, h - frame * 2);
 
         // Main panel
-        ctx.fillStyle = "#3a241d";
+        ctx.fillStyle = "#3a2433";
         ctx.fillRect(
             x + frame + panelPad,
             y + frame + panelPad,
@@ -101,13 +101,14 @@ export class Billboard extends GameObject {
         ctx.fillRect(photoX, photoY, photoW, 10);
 
         // Header bar
-        ctx.fillStyle = "#f1b51c";
+        ctx.fillStyle = "#d8343a";
         ctx.fillRect(x + frame + panelPad, y + frame + panelPad, w - (frame + panelPad) * 2, headerH);
 
         // Title text
         const titleSize = Math.max(8, Math.round(10 * s));
-        ctx.fillStyle = "#1a1a1a";
-        ctx.font = `${titleSize}px monospace`;
+        ctx.fillStyle = "#f5e6c8";
+        ctx.font = `${titleSize}px "DotGothic16", monospace`;
+        ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillText(this.title, Math.round(innerX + pad), Math.round(y + frame + panelPad + headerH / 2));
 
@@ -116,7 +117,7 @@ export class Billboard extends GameObject {
         const lineH = Math.max(10, Math.round(12 * s));
         ctx.font = `${bodySize}px monospace`;
         ctx.textBaseline = "top";
-        ctx.fillStyle = "#e8e8e8";
+        ctx.fillStyle = "#f5e6c8";
 
         const textX = photoX + photoW + pad;
         const textY = photoY;
@@ -126,7 +127,7 @@ export class Billboard extends GameObject {
 
 
         // Billboard legs
-        ctx.fillStyle = "#212121";
+        ctx.fillStyle = "#3a2433";
 
         const legTop = y + h;
         const maxLegLen = 20; // tweak for leg length

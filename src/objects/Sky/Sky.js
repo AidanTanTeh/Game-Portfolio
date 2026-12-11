@@ -2,12 +2,13 @@ import { GAME_HEIGHT, GAME_WIDTH, WORLD_MAX_X } from "../../world/worldConstants
 import { events } from "../../Events";
 import { clamp01 } from "../../helpers/clamp01";
 
+// Late afternoon -> Tokyo sunset -> dusk -> night
 const SKY_STOPS = [
-    { p: 0.00, top: [110,190,255], bot: [200,235,255] },
-    { p: 0.25, top: [30,110,220],  bot: [70,155,240]  },
-    { p: 0.50, top: [255,130,40],  bot: [255,200,80]  },
-    { p: 0.70, top: [100,30,140],  bot: [170,80,190]  },
-    { p: 1.00, top: [5,8,30],      bot: [15,25,70]    },
+    { p: 0.00, top: [176,150,178], bot: [248,192,146] },
+    { p: 0.30, top: [196,124,142], bot: [246,164,112] },
+    { p: 0.55, top: [112,78,138],  bot: [228,122,94]  },
+    { p: 0.75, top: [46,37,80],    bot: [122,74,122]  },
+    { p: 1.00, top: [14,12,36],    bot: [42,30,70]    },
 ];
 
 const CLOUDS = Array.from({ length: 6 }, (_, i) => ({
@@ -32,10 +33,12 @@ export class Sky {
         this.progressSmooth = 0;
         this.time = 0;
 
-        events.on("HERO_POSITION", this, (pos) => {
+        const track = (pos) => {
             this.heroX = pos.x;
             this.progress = clamp01(this.heroX / WORLD_MAX_X);
-        });
+        };
+        events.on("HERO_POSITION", this, track);
+        events.on("TOUR_POSITION", this, track);
     }
 
     step(delta) {
@@ -107,7 +110,7 @@ export class Sky {
             const cloudParallax = 0.13;
             const parallaxOffset = (-worldLeft * cloudParallax) % W;
 
-            ctx.fillStyle = "rgba(255,255,255,0.88)";
+            ctx.fillStyle = "rgba(255,226,205,0.85)";
             for (const cloud of CLOUDS) {
                 // Move cloud by parallax
                 let cx = cloud.x + parallaxOffset;
