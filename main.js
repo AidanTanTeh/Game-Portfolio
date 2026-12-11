@@ -29,7 +29,7 @@ import { SignModal } from './src/ui/SignModal';
 import { PortfolioSummary } from './src/ui/PortfolioSummary';
 import { PipeModal } from './src/ui/PipeModal';
 import { Pipe } from './src/objects/Pipe/Pipe';
-import { renderNightSkyline } from './src/ui/nightSkyline';
+import { mountDuskBackdrop } from './src/ui/duskBackdrop';
 
 // Grabbing the canvas to draw to
 const canvas = document.querySelector("#game-canvas");
@@ -89,7 +89,7 @@ const pipeModal = new PipeModal({ pauseManager });
 
 // Portfolio page content, counters and play buttons
 const portfolio = new PortfolioSummary({ onPlay: () => enterGame() });
-renderNightSkyline(document.getElementById("night-skyline"));
+mountDuskBackdrop(document.querySelector(".site-main"));
 
 const controlsHint = document.getElementById("controls-hint");
 const hud = document.querySelector(".game-hud");
